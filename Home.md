@@ -1,4 +1,4 @@
-1. Definindo ESI											
+**1. Definindo ESI**
 
 > > E S I (Execute Scope Instances), é um Modelo de Programação Orientada a Objetos, de forma simples e eficaz, que atende a todos os 5 Princípios S O L I D:										
 
@@ -17,7 +17,7 @@
 > > 5. > D — Dependency Inversion Principle (Princípio da inversão da dependência)
 > > > > * Dependa de abstrações e não de implementações.										
 
-2. A Estrutura ESI											
+**2. A Estrutura ESI**
 
 > > Atualmente temos a estruturas mais comuns como Business (Negócio), Repository (Repositório de Dados) e Entity (Tipo de Dados). Onde a Business invoca Repository, acoplando tudo em um Método de Negócio. A Controller por sua vez chama a Business para exposição em APIs, etc....
 
@@ -27,11 +27,11 @@
 > > > > * A Entity (Tipo de Dados) representada na TData carregada na ESIControllerBase fica disponível e atualizada para cada chamada das Instâncias ESIBusinessBase e ESIRepositoryBase;
 > > > > * O Sistema fica totalmente desacoplado, pois cada Instância de Classes Business e Repository fazem e executam uma única função bem específica.
 
-3. Conhecendo Controller											
+**3. Conhecendo Controller**
 
 > > Controller é o Motor da ESI, que faz o Gerenciamento e a Execução dos Escopos e Instâncias.
 
-4. Conhecendo Business											
+**4. Conhecendo Business**
 
 > > Business é onde se apresenta todas as Regras de Negócio aplicada em uma Instancia de Classe individual, onde abrange:
 > > > > * Cada IF, ou Condição de Negócio;
@@ -39,7 +39,7 @@
 > > > > * Cada Formatação de Dados;
 > > > > * Cada Existência de Dados.
 
-5. Conhecendo Repository											
+**5. Conhecendo Repository**
 
 > > No Repository são gerenciadas as informações, os dados.
 > > Aqui somente temos as seguintes funcionalidades:
@@ -48,19 +48,19 @@
 > > > > * Exclusão de Dados;
 > > > > * Consulta e Listagem de Dados.
 
-6. Conhecendo Global											
+**6. Conhecendo Global**
 
 > > No Global são gerenciadas tanto Repository quanto Business. Aqui temos as duas funcionalidades.
 > > Para isto, os Metodos devem ter as Assinaturas: 
 > > > > * void (IESIConfigurationBusiness<TData> esiConfiguration)
 > > > > * void (IESIConfigurationRepository<TData> esiConfiguration)
 
-7. Programação Sem IFs											
+**7. Programação Sem IFs**
 
 > > Todo "IF" é uma condição de Regra de Negócio. Sendo assim deve somente ser usada na Business.
 > > A classe ESIBusinessBase<TData>, conforme já explicado anteriormente tem a Proriedade Success (bool) que, atende a qualquer condição ""IF"".
 
-8. Tipo de Dados com ESI											
+**8. Tipo de Dados com ESI**
 
 > > Com a Estrutura ESI, é imprescindível que o Entity (Tipo de Dados), representado na TData das Instancias ESIBusinessBase, ESIRepositoryBase e ESIControllerBase, seja muito bem estruturado para atender a todo o Ciclo de Vida de uma Controller e seus Escopos. Para isso, sugerimos uma Estrutura de Dados Fortemente Tipada que tenha 3 Sub-Estruturas básicas:
 > > > > * DataInput - Entrada Inicial de dados pela Controller;
